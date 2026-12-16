@@ -23,7 +23,8 @@
     * none
 
     Data attributes required for JS:
-    * data-action="tool_sahak-delete" on the delete links (added by the table)
+    * data-region="tool_sahak-entries-list" and data-courseid on the wrapper
+    * data-action="tool_sahak-delete" and data-entryid on the delete links (added by the table)
 
     Context variables required for this template:
     * courseid - course id
@@ -39,7 +40,7 @@
         "addlink": "https://example.com/admin/tool/sahak/edit.php?courseid=2"
     }
 }}
-<div class="tool_sahak_entries_list" data-region="tool_sahak-entries-list">
+<div class="tool_sahak_entries_list" data-region="tool_sahak-entries-list" data-courseid="{{courseid}}">
     <h2>{{#str}} helloworld, tool_sahak {{/str}}</h2>
     <p>{{#str}} youareviewing, tool_sahak, {{courseid}} {{/str}}</p>
     <p>{{coursename}}</p>

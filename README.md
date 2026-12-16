@@ -27,3 +27,5 @@ either by logging in as admin or with:
 * 2.2 - Output API: renderable/templatable class, plugin renderer and mustache template.
 * 2.3 - JavaScript (AMD module) asks for confirmation before deleting an entry.
 * 2.4 - Events entry_created, entry_updated, entry_deleted; observer removes entries of deleted courses.
+* 2.5 - Web services tool_sahak_delete_entry and tool_sahak_get_entries_list; entries are deleted with AJAX
+  and the list is re-rendered from the template in JavaScript.
