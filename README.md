@@ -29,3 +29,4 @@ either by logging in as admin or with:
 * 2.4 - Events entry_created, entry_updated, entry_deleted; observer removes entries of deleted courses.
 * 2.5 - Web services tool_sahak_delete_entry and tool_sahak_get_entries_list; entries are deleted with AJAX
   and the list is re-rendered from the template in JavaScript.
+* 2.6 - Privacy API: null provider, the plugin stores no personal data.

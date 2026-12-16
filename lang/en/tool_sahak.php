@@ -37,6 +37,7 @@ $string['name'] = 'Name';
 $string['newentry'] = 'New entry';
 $string['pluginname'] = 'My first Moodle plugin';
 $string['priority'] = 'Priority';
+$string['privacy:metadata'] = 'The plugin stores entries that belong to courses, it does not store any personal data.';
 $string['sahak:edit'] = 'Add, edit and delete entries';
 $string['sahak:view'] = 'View entries';
 $string['timecreated'] = 'Created';
