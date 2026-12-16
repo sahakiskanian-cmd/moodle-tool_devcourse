@@ -27,7 +27,7 @@ require_once(__DIR__ . '/../../../config.php');
 $id = optional_param('id', 0, PARAM_INT);
 if ($id) {
     // Editing an existing entry.
-    $entry = $DB->get_record('tool_sahak', ['id' => $id], '*', MUST_EXIST);
+    $entry = \tool_sahak\api::retrieve($id);
     $courseid = $entry->courseid;
     $urlparams = ['id' => $id];
     $title = get_string('editentry', 'tool_sahak');
@@ -57,20 +57,13 @@ $returnurl = new moodle_url('/admin/tool/sahak/index.php', ['id' => $courseid]);
 if ($form->is_cancelled()) {
     redirect($returnurl);
 } else if ($data = $form->get_data()) {
-    $record = [
-        'name' => $data->name,
-        'completed' => $data->completed,
-        'priority' => $data->priority,
-        'timemodified' => time(),
-    ];
-    // Use the id checked above, never the posted one: it could point to another course's entry.
+    // Use the id and course checked above, never the posted ones: they could point to another course.
+    $data->id = $id;
+    $data->courseid = $courseid;
     if ($id) {
-        $record['id'] = $id;
-        $DB->update_record('tool_sahak', $record);
+        \tool_sahak\api::update($data);
     } else {
-        $record['courseid'] = $courseid;
-        $record['timecreated'] = $record['timemodified'];
-        $DB->insert_record('tool_sahak', $record);
+        \tool_sahak\api::insert($data);
     }
     redirect($returnurl);
 }

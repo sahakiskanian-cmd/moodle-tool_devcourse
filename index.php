@@ -41,8 +41,8 @@ $PAGE->set_heading(get_string('pluginname', 'tool_sahak'));
 if ($deleteid = optional_param('delete', 0, PARAM_INT)) {
     require_sesskey();
     require_capability('tool/sahak:edit', $context);
-    $DB->get_record('tool_sahak', ['id' => $deleteid, 'courseid' => $courseid], 'id', MUST_EXIST);
-    $DB->delete_records('tool_sahak', ['id' => $deleteid]);
+    $entry = \tool_sahak\api::retrieve($deleteid, $courseid);
+    \tool_sahak\api::delete($entry->id);
     redirect($url);
 }
 
