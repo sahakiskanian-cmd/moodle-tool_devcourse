@@ -25,8 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['completed'] = 'Completed';
+$string['editentry'] = 'Edit entry';
+$string['errornameexists'] = 'Name must be unique in this course';
 $string['helloworld'] = 'Hello world!';
 $string['name'] = 'Name';
+$string['newentry'] = 'New entry';
 $string['pluginname'] = 'My first Moodle plugin';
 $string['priority'] = 'Priority';
 $string['sahak:edit'] = 'Add, edit and delete entries';

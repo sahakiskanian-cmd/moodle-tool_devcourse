@@ -52,4 +52,10 @@ echo html_writer::div(format_string($course->fullname, true, ['context' => $cont
 $table = new \tool_sahak\table\entries('tool_sahak', $courseid, $url);
 $table->out(20, false);
 
+// Link to add a new entry.
+if (has_capability('tool/sahak:edit', $context)) {
+    $newurl = new moodle_url('/admin/tool/sahak/edit.php', ['courseid' => $courseid]);
+    echo html_writer::div(html_writer::link($newurl, get_string('newentry', 'tool_sahak')));
+}
+
 echo $OUTPUT->footer();

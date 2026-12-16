@@ -45,14 +45,20 @@ class entries extends sql_table {
         $this->set_attribute('id', 'tool_sahak_overview');
         $this->context = context_course::instance($courseid);
 
-        $this->define_columns(['name', 'completed', 'priority', 'timecreated', 'timemodified']);
-        $this->define_headers([
+        $columns = ['name', 'completed', 'priority', 'timecreated', 'timemodified'];
+        $headers = [
             get_string('name', 'tool_sahak'),
             get_string('completed', 'tool_sahak'),
             get_string('priority', 'tool_sahak'),
             get_string('timecreated', 'tool_sahak'),
             get_string('timemodified', 'tool_sahak'),
-        ]);
+        ];
+        if (has_capability('tool/sahak:edit', $this->context)) {
+            $columns[] = 'edit';
+            $headers[] = '';
+        }
+        $this->define_columns($columns);
+        $this->define_headers($headers);
         $this->pageable(true);
         $this->collapsible(false);
         $this->sortable(false);
@@ -115,5 +121,16 @@ class entries extends sql_table {
      */
     protected function col_timemodified($row) {
         return userdate($row->timemodified, get_string('strftimedatetime'));
+    }
+
+    /**
+     * Displays column edit.
+     *
+     * @param stdClass $row
+     * @return string
+     */
+    protected function col_edit($row) {
+        $url = new moodle_url('/admin/tool/sahak/edit.php', ['id' => $row->id]);
+        return \html_writer::link($url, get_string('edit'));
     }
 }
