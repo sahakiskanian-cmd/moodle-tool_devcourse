@@ -13,3 +13,4 @@ either by logging in as admin or with:
 ## Changelog
 
 * 1.0 - Plugin skeleton: version.php, language file, icons, README and GitHub Actions workflow.
+* 1.1 - "Hello world" page (index.php).
