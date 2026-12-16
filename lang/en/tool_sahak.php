@@ -25,6 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['completed'] = 'Completed';
+$string['description'] = 'Description';
 $string['editentry'] = 'Edit entry';
 $string['errornameexists'] = 'Name must be unique in this course';
 $string['helloworld'] = 'Hello world!';

@@ -48,6 +48,50 @@ final class api_test extends \advanced_testcase {
     }
 
     /**
+     * Test inserting an entry with the description editor and an embedded file.
+     */
+    public function test_insert_with_description_editor(): void {
+        global $USER;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+
+        // Put a file into a draft area, as the editor would do.
+        $draftitemid = file_get_unused_draft_itemid();
+        get_file_storage()->create_file_from_string([
+            'contextid' => \context_user::instance($USER->id)->id,
+            'component' => 'user',
+            'filearea' => 'draft',
+            'itemid' => $draftitemid,
+            'filepath' => '/',
+            'filename' => 'test.txt',
+        ], 'hello');
+
+        $id = api::insert((object)[
+            'courseid' => $course->id,
+            'name' => 'testname1',
+            'description_editor' => [
+                'text' => '<p>See <a href="@@PLUGINFILE@@/test.txt">file</a></p>',
+                'format' => FORMAT_HTML,
+                'itemid' => $draftitemid,
+            ],
+        ]);
+
+        $entry = api::retrieve($id);
+        $this->assertStringContainsString('@@PLUGINFILE@@/test.txt', $entry->description);
+        $this->assertEquals(FORMAT_HTML, $entry->descriptionformat);
+
+        $context = \context_course::instance($course->id);
+        $files = get_file_storage()->get_area_files($context->id, 'tool_sahak', api::FILEAREA, $id, 'id', false);
+        $this->assertCount(1, $files);
+
+        // Deleting the entry also deletes its files.
+        api::delete($id);
+        $files = get_file_storage()->get_area_files($context->id, 'tool_sahak', api::FILEAREA, $id, 'id', false);
+        $this->assertCount(0, $files);
+    }
+
+    /**
      * Test that insert requires a course.
      */
     public function test_insert_without_course(): void {

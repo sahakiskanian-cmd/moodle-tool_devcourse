@@ -23,3 +23,4 @@ either by logging in as admin or with:
 * 1.8 - Delete entries (protected with sesskey and capability check).
 * 1.9 - Behat acceptance tests for adding, editing and deleting entries.
 * 2.0 - All database access moved to \tool_sahak\api, covered by PHPUnit tests.
+* 2.1 - Description with rich text editor and embedded files (File API, pluginfile callback).

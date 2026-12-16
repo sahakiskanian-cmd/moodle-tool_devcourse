@@ -25,6 +25,8 @@ use moodleform;
 /**
  * Form to add or edit an entry.
  *
+ * Custom data: 'context' - the course context of the entry.
+ *
  * @package    tool_sahak
  * @copyright  2026 Sahak
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -50,6 +52,14 @@ class entry extends moodleform {
         $mform->addElement('advcheckbox', 'completed', get_string('completed', 'tool_sahak'));
 
         $mform->addElement('advcheckbox', 'priority', get_string('priority', 'tool_sahak'));
+
+        $mform->addElement(
+            'editor',
+            'description_editor',
+            get_string('description', 'tool_sahak'),
+            null,
+            \tool_sahak\api::editor_options($this->_customdata['context'])
+        );
 
         $this->add_action_buttons();
     }

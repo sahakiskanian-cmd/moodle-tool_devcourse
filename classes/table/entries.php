@@ -45,9 +45,10 @@ class entries extends sql_table {
         $this->set_attribute('id', 'tool_sahak_overview');
         $this->context = context_course::instance($courseid);
 
-        $columns = ['name', 'completed', 'priority', 'timecreated', 'timemodified'];
+        $columns = ['name', 'description', 'completed', 'priority', 'timecreated', 'timemodified'];
         $headers = [
             get_string('name', 'tool_sahak'),
+            get_string('description', 'tool_sahak'),
             get_string('completed', 'tool_sahak'),
             get_string('priority', 'tool_sahak'),
             get_string('timecreated', 'tool_sahak'),
@@ -66,7 +67,7 @@ class entries extends sql_table {
         $this->define_baseurl($baseurl);
 
         $this->set_sql(
-            'id, name, completed, priority, timecreated, timemodified',
+            'id, name, description, descriptionformat, completed, priority, timecreated, timemodified',
             '{tool_sahak}',
             'courseid = :courseid',
             ['courseid' => $courseid]
@@ -81,6 +82,24 @@ class entries extends sql_table {
      */
     protected function col_name($row) {
         return format_string($row->name, true, ['context' => $this->context]);
+    }
+
+    /**
+     * Displays column description, with embedded files.
+     *
+     * @param stdClass $row
+     * @return string
+     */
+    protected function col_description($row) {
+        $description = file_rewrite_pluginfile_urls(
+            $row->description ?? '',
+            'pluginfile.php',
+            $this->context->id,
+            'tool_sahak',
+            \tool_sahak\api::FILEAREA,
+            $row->id
+        );
+        return format_text($description, $row->descriptionformat, ['context' => $this->context]);
     }
 
     /**

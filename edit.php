@@ -50,7 +50,16 @@ $PAGE->set_pagelayout('report');
 $PAGE->set_title($title);
 $PAGE->set_heading(get_string('pluginname', 'tool_sahak'));
 
-$form = new \tool_sahak\form\entry($url);
+$form = new \tool_sahak\form\entry($url, ['context' => $context]);
+$entry = file_prepare_standard_editor(
+    $entry,
+    'description',
+    \tool_sahak\api::editor_options($context),
+    $context,
+    'tool_sahak',
+    \tool_sahak\api::FILEAREA,
+    $id ?: null
+);
 $form->set_data($entry);
 
 $returnurl = new moodle_url('/admin/tool/sahak/index.php', ['id' => $courseid]);

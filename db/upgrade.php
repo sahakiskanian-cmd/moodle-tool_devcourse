@@ -84,5 +84,32 @@ function xmldb_tool_sahak_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121507, 'tool', 'sahak');
     }
 
+    if ($oldversion < 2026121514) {
+        // Define fields description and descriptionformat to be added to tool_sahak.
+        $table = new xmldb_table('tool_sahak');
+
+        $field = new xmldb_field('description', XMLDB_TYPE_TEXT, null, null, null, null, null, 'priority');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        $field = new xmldb_field(
+            'descriptionformat',
+            XMLDB_TYPE_INTEGER,
+            '2',
+            null,
+            XMLDB_NOTNULL,
+            null,
+            '0',
+            'description'
+        );
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Sahak savepoint reached.
+        upgrade_plugin_savepoint(true, 2026121514, 'tool', 'sahak');
+    }
+
     return true;
 }

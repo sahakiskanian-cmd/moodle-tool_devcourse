@@ -42,3 +42,41 @@ function tool_sahak_extend_navigation_course(navigation_node $navigation, stdCla
         new pix_icon('icon', '', 'tool_sahak')
     );
 }
+
+/**
+ * Serves the files embedded in entry descriptions.
+ *
+ * @param stdClass $course The course object
+ * @param stdClass|null $cm Course module (not used)
+ * @param context $context The context of the file
+ * @param string $filearea The file area
+ * @param array $args Extra arguments (itemid, path, filename)
+ * @param bool $forcedownload Whether or not to force download
+ * @param array $options Additional options affecting the file serving
+ * @return bool false if the file is not found, does not return otherwise
+ */
+function tool_sahak_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    if ($context->contextlevel != CONTEXT_COURSE || $filearea !== \tool_sahak\api::FILEAREA) {
+        return false;
+    }
+
+    require_login($course);
+    require_capability('tool/sahak:view', $context);
+
+    // The entry must belong to this course.
+    $itemid = (int)array_shift($args);
+    if (!\tool_sahak\api::retrieve($itemid, $course->id, IGNORE_MISSING)) {
+        return false;
+    }
+
+    $filename = array_pop($args);
+    $filepath = $args ? '/' . implode('/', $args) . '/' : '/';
+
+    $fs = get_file_storage();
+    $file = $fs->get_file($context->id, 'tool_sahak', $filearea, $itemid, $filepath, $filename);
+    if (!$file || $file->is_directory()) {
+        return false;
+    }
+
+    send_stored_file($file, null, 0, $forcedownload, $options);
+}
