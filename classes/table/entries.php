@@ -130,7 +130,12 @@ class entries extends sql_table {
      * @return string
      */
     protected function col_edit($row) {
-        $url = new moodle_url('/admin/tool/sahak/edit.php', ['id' => $row->id]);
-        return \html_writer::link($url, get_string('edit'));
+        $editurl = new moodle_url('/admin/tool/sahak/edit.php', ['id' => $row->id]);
+        $deleteurl = new moodle_url(
+            '/admin/tool/sahak/index.php',
+            ['id' => $this->context->instanceid, 'delete' => $row->id, 'sesskey' => sesskey()]
+        );
+        return \html_writer::link($editurl, get_string('edit')) . '<br>' .
+            \html_writer::link($deleteurl, get_string('delete'));
     }
 }

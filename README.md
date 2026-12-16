@@ -20,3 +20,4 @@ either by logging in as admin or with:
 * 1.5 - Database table tool_sahak (install.xml + upgrade steps) and a table of entries (core_table\sql_table).
 * 1.6 - Capabilities tool/sahak:view and tool/sahak:edit; the page requires login and runs in the course context.
 * 1.7 - Form to add and edit entries (Forms API), with unique name validation.
+* 1.8 - Delete entries (protected with sesskey and capability check).

@@ -37,6 +37,15 @@ $PAGE->set_pagelayout('report');
 $PAGE->set_title(get_string('helloworld', 'tool_sahak'));
 $PAGE->set_heading(get_string('pluginname', 'tool_sahak'));
 
+// Delete an entry if requested.
+if ($deleteid = optional_param('delete', 0, PARAM_INT)) {
+    require_sesskey();
+    require_capability('tool/sahak:edit', $context);
+    $DB->get_record('tool_sahak', ['id' => $deleteid, 'courseid' => $courseid], 'id', MUST_EXIST);
+    $DB->delete_records('tool_sahak', ['id' => $deleteid]);
+    redirect($url);
+}
+
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('helloworld', 'tool_sahak'));
 echo html_writer::div(get_string('youareviewing', 'tool_sahak', $courseid));
