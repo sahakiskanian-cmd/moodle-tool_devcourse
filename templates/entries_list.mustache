@@ -1,0 +1,50 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_sahak/entries_list
+
+    List of the entries of a course.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * courseid - course id
+    * coursename - formatted course name
+    * contents - HTML of the table of entries
+    * addlink - optional, url to add a new entry
+
+    Example context (json):
+    {
+        "courseid": 2,
+        "coursename": "Course 1",
+        "contents": "<table class=\"generaltable\"><tr><td>Entry 1</td></tr></table>",
+        "addlink": "https://example.com/admin/tool/sahak/edit.php?courseid=2"
+    }
+}}
+<div class="tool_sahak_entries_list" data-region="tool_sahak-entries-list">
+    <h2>{{#str}} helloworld, tool_sahak {{/str}}</h2>
+    <p>{{#str}} youareviewing, tool_sahak, {{courseid}} {{/str}}</p>
+    <p>{{coursename}}</p>
+    {{{contents}}}
+    {{#addlink}}
+        <p><a href="{{addlink}}">{{#str}} newentry, tool_sahak {{/str}}</a></p>
+    {{/addlink}}
+</div>

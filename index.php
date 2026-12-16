@@ -46,25 +46,14 @@ if ($deleteid = optional_param('delete', 0, PARAM_INT)) {
     redirect($url);
 }
 
-echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('helloworld', 'tool_sahak'));
-echo html_writer::div(get_string('youareviewing', 'tool_sahak', $courseid));
-
 $course = $DB->get_record_sql(
     'SELECT id, shortname, fullname FROM {course} WHERE id = :id',
     ['id' => $courseid],
     MUST_EXIST
 );
-echo html_writer::div(format_string($course->fullname, true, ['context' => $context]));
 
-// Display the entries of this course.
-$table = new \tool_sahak\table\entries('tool_sahak', $courseid, $url);
-$table->out(20, false);
-
-// Link to add a new entry.
-if (has_capability('tool/sahak:edit', $context)) {
-    $newurl = new moodle_url('/admin/tool/sahak/edit.php', ['courseid' => $courseid]);
-    echo html_writer::div(html_writer::link($newurl, get_string('newentry', 'tool_sahak')));
-}
-
-echo $OUTPUT->footer();
+/** @var \tool_sahak\output\renderer $output */
+$output = $PAGE->get_renderer('tool_sahak');
+echo $output->header();
+echo $output->render(new \tool_sahak\output\entries_list($course, $url));
+echo $output->footer();
