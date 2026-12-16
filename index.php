@@ -48,4 +48,8 @@ echo html_writer::div(format_string(
     true,
     ['context' => context_course::instance($course->id)]
 ));
+
+// Display the entries of this course.
+$table = new \tool_sahak\table\entries('tool_sahak', $courseid, $url);
+$table->out(20, false);
 echo $OUTPUT->footer();

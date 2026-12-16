@@ -17,3 +17,4 @@ either by logging in as admin or with:
 * 1.2 - Page uses the theme header and footer and reads the course id parameter.
 * 1.3 - Link to the plugin in the course navigation (lib.php callback).
 * 1.4 - Display the course name using the Data manipulation API ($DB).
+* 1.5 - Database table tool_sahak (install.xml + upgrade steps) and a table of entries (core_table\sql_table).
