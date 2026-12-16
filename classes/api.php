@@ -87,6 +87,11 @@ class api {
             ]);
         }
 
+        event\entry_created::create([
+            'context' => context_course::instance($data->courseid),
+            'objectid' => $id,
+        ])->trigger();
+
         return $id;
     }
 
@@ -100,9 +105,9 @@ class api {
         if (empty($data->id)) {
             throw new coding_exception('Object data must contain property id');
         }
+        $entry = self::retrieve($data->id);
+        $context = context_course::instance($entry->courseid);
         if (isset($data->description_editor)) {
-            $entry = self::retrieve($data->id);
-            $context = context_course::instance($entry->courseid);
             $data = file_postupdate_standard_editor(
                 $data,
                 'description',
@@ -117,6 +122,13 @@ class api {
         $record['id'] = $data->id;
         $record['timemodified'] = time();
         $DB->update_record('tool_sahak', $record);
+
+        $event = event\entry_updated::create([
+            'context' => $context,
+            'objectid' => $entry->id,
+        ]);
+        $event->add_record_snapshot('tool_sahak', self::retrieve($entry->id));
+        $event->trigger();
     }
 
     /**
@@ -132,6 +144,13 @@ class api {
         $DB->delete_records('tool_sahak', ['id' => $id]);
         $context = context_course::instance($entry->courseid);
         get_file_storage()->delete_area_files($context->id, 'tool_sahak', self::FILEAREA, $id);
+
+        $event = event\entry_deleted::create([
+            'context' => $context,
+            'objectid' => $entry->id,
+        ]);
+        $event->add_record_snapshot('tool_sahak', $entry);
+        $event->trigger();
     }
 
     /**
