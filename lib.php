@@ -30,6 +30,9 @@
  * @param context $context The course context
  */
 function tool_sahak_extend_navigation_course(navigation_node $navigation, stdClass $course, context $context): void {
+    if (!has_capability('tool/sahak:view', $context)) {
+        return;
+    }
     $navigation->add(
         get_string('pluginname', 'tool_sahak'),
         new moodle_url('/admin/tool/sahak/index.php', ['id' => $course->id]),

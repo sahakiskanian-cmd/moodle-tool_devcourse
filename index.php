@@ -27,9 +27,12 @@ require_once(__DIR__ . '/../../../config.php');
 $courseid = required_param('id', PARAM_INT);
 
 $url = new moodle_url('/admin/tool/sahak/index.php', ['id' => $courseid]);
-
-$PAGE->set_context(context_system::instance());
 $PAGE->set_url($url);
+
+require_login($courseid);
+$context = context_course::instance($courseid);
+require_capability('tool/sahak:view', $context);
+
 $PAGE->set_pagelayout('report');
 $PAGE->set_title(get_string('helloworld', 'tool_sahak'));
 $PAGE->set_heading(get_string('pluginname', 'tool_sahak'));
@@ -43,13 +46,10 @@ $course = $DB->get_record_sql(
     ['id' => $courseid],
     MUST_EXIST
 );
-echo html_writer::div(format_string(
-    $course->fullname,
-    true,
-    ['context' => context_course::instance($course->id)]
-));
+echo html_writer::div(format_string($course->fullname, true, ['context' => $context]));
 
 // Display the entries of this course.
 $table = new \tool_sahak\table\entries('tool_sahak', $courseid, $url);
 $table->out(20, false);
+
 echo $OUTPUT->footer();
