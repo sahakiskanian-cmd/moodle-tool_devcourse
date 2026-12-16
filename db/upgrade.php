@@ -70,5 +70,19 @@ function xmldb_tool_sahak_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121506, 'tool', 'sahak');
     }
 
+    if ($oldversion < 2026121507) {
+        // Define index courseidname (unique) to be added to tool_sahak.
+        $table = new xmldb_table('tool_sahak');
+        $index = new xmldb_index('courseidname', XMLDB_INDEX_UNIQUE, ['courseid', 'name']);
+
+        // Conditionally launch add index courseidname.
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+
+        // Sahak savepoint reached.
+        upgrade_plugin_savepoint(true, 2026121507, 'tool', 'sahak');
+    }
+
     return true;
 }
