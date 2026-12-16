@@ -58,5 +58,17 @@ function xmldb_tool_sahak_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121505, 'tool', 'sahak');
     }
 
+    if ($oldversion < 2026121506) {
+        // Define key courseid (foreign) to be added to tool_sahak.
+        $table = new xmldb_table('tool_sahak');
+        $key = new xmldb_key('courseid', XMLDB_KEY_FOREIGN, ['courseid'], 'course', ['id']);
+
+        // Launch add key courseid.
+        $dbman->add_key($table, $key);
+
+        // Sahak savepoint reached.
+        upgrade_plugin_savepoint(true, 2026121506, 'tool', 'sahak');
+    }
+
     return true;
 }
