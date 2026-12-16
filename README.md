@@ -15,3 +15,4 @@ either by logging in as admin or with:
 * 1.0 - Plugin skeleton: version.php, language file, icons, README and GitHub Actions workflow.
 * 1.1 - "Hello world" page (index.php).
 * 1.2 - Page uses the theme header and footer and reads the course id parameter.
+* 1.3 - Link to the plugin in the course navigation (lib.php callback).

@@ -24,9 +24,9 @@
 
 require_once(__DIR__ . '/../../../config.php');
 
-$courseid = optional_param('id', 0, PARAM_INT);
+$courseid = required_param('id', PARAM_INT);
 
-$url = new moodle_url('/admin/tool/sahak/index.php');
+$url = new moodle_url('/admin/tool/sahak/index.php', ['id' => $courseid]);
 
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url($url);
