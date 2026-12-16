@@ -25,3 +25,4 @@ either by logging in as admin or with:
 * 2.0 - All database access moved to \tool_sahak\api, covered by PHPUnit tests.
 * 2.1 - Description with rich text editor and embedded files (File API, pluginfile callback).
 * 2.2 - Output API: renderable/templatable class, plugin renderer and mustache template.
+* 2.3 - JavaScript (AMD module) asks for confirmation before deleting an entry.

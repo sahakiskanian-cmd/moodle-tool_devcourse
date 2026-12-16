@@ -23,7 +23,7 @@
     * none
 
     Data attributes required for JS:
-    * none
+    * data-action="tool_sahak-delete" on the delete links (added by the table)
 
     Context variables required for this template:
     * courseid - course id
@@ -48,3 +48,8 @@
         <p><a href="{{addlink}}">{{#str}} newentry, tool_sahak {{/str}}</a></p>
     {{/addlink}}
 </div>
+{{#js}}
+    require(['tool_sahak/confirm'], function(confirm) {
+        confirm.init();
+    });
+{{/js}}

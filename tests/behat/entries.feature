@@ -60,6 +60,25 @@ Feature: Creating, editing and deleting entries
     Then I should see "test entry 2"
     And I should not see "test entry 1"
 
+  @javascript
+  Scenario: Delete an entry after confirmation
+    Given I am on the "Course 1" course page logged in as teacher1
+    And I navigate to "My first Moodle plugin" in current page administration
+    And I follow "New entry"
+    And I set the field "Name" to "test entry 1"
+    And I press "Save changes"
+    And I follow "New entry"
+    And I set the field "Name" to "test entry 2"
+    And I press "Save changes"
+    When I click on "Delete" "link" in the "test entry 1" "table_row"
+    And I click on "Cancel" "button" in the "Delete" "dialogue"
+    Then I should see "test entry 1"
+    And I click on "Delete" "link" in the "test entry 1" "table_row"
+    And I should see "Are you sure you want to delete this entry?"
+    And I click on "Delete" "button" in the "Delete" "dialogue"
+    And I should see "test entry 2"
+    And I should not see "test entry 1"
+
   Scenario: Students can view entries but not edit them
     Given I am on the "Course 1" course page logged in as teacher1
     And I navigate to "My first Moodle plugin" in current page administration

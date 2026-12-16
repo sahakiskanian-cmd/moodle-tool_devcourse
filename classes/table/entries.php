@@ -155,6 +155,10 @@ class entries extends sql_table {
             ['id' => $this->context->instanceid, 'delete' => $row->id, 'sesskey' => sesskey()]
         );
         return \html_writer::link($editurl, get_string('edit')) . '<br>' .
-            \html_writer::link($deleteurl, get_string('delete'));
+            \html_writer::link(
+                $deleteurl,
+                get_string('delete'),
+                ['data-action' => 'tool_sahak-delete', 'data-entryid' => $row->id]
+            );
     }
 }

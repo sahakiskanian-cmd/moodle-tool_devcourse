@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026121515;        // The current plugin version (Date: YYYYMMDDXX).
+$plugin->version   = 2026121516;        // The current plugin version (Date: YYYYMMDDXX).
 $plugin->requires  = 2026100500;        // Requires Moodle 5.3.
-$plugin->release   = '2.2';             // Release name.
+$plugin->release   = '2.3';             // Release name.
 $plugin->maturity  = MATURITY_ALPHA;    // Maturity.
 $plugin->component = 'tool_sahak';      // Full name of the plugin.
