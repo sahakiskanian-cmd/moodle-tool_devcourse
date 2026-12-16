@@ -1,0 +1,15 @@
+# moodle-tool_sahak
+
+Admin tool plugin written while following the Moodle Academy "Moodle development" course.
+Each course section is released as a new version and tagged (`v1.0`, `v1.1`, …).
+
+## Installation
+
+Place this folder at `public/admin/tool/sahak` in your Moodle (5.3+) code and run the upgrade,
+either by logging in as admin or with:
+
+    php admin/cli/upgrade.php
+
+## Changelog
+
+* 1.0 - Plugin skeleton: version.php, language file, icons, README and GitHub Actions workflow.
