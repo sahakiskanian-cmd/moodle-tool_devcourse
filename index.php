@@ -37,4 +37,15 @@ $PAGE->set_heading(get_string('pluginname', 'tool_sahak'));
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('helloworld', 'tool_sahak'));
 echo html_writer::div(get_string('youareviewing', 'tool_sahak', $courseid));
+
+$course = $DB->get_record_sql(
+    'SELECT id, shortname, fullname FROM {course} WHERE id = :id',
+    ['id' => $courseid],
+    MUST_EXIST
+);
+echo html_writer::div(format_string(
+    $course->fullname,
+    true,
+    ['context' => context_course::instance($course->id)]
+));
 echo $OUTPUT->footer();
