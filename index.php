@@ -24,6 +24,8 @@
 
 require_once(__DIR__ . '/../../../config.php');
 
+$courseid = optional_param('id', 0, PARAM_INT);
+
 $url = new moodle_url('/admin/tool/sahak/index.php');
 
 $PAGE->set_context(context_system::instance());
@@ -32,4 +34,7 @@ $PAGE->set_pagelayout('report');
 $PAGE->set_title(get_string('helloworld', 'tool_sahak'));
 $PAGE->set_heading(get_string('pluginname', 'tool_sahak'));
 
-echo get_string('helloworld', 'tool_sahak');
+echo $OUTPUT->header();
+echo $OUTPUT->heading(get_string('helloworld', 'tool_sahak'));
+echo html_writer::div(get_string('youareviewing', 'tool_sahak', $courseid));
+echo $OUTPUT->footer();
